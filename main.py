@@ -5,6 +5,8 @@ from logger import log_state
 
 def main():
     pygame.init()
+    updatable, drawable = pygame.sprite.Group(), pygame.sprite.Group()
+    Player.containers = (updatable, drawable)
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
     clock = pygame.time.Clock()
     dt = 0
@@ -16,9 +18,10 @@ def main():
             if event.type == pygame.QUIT:
                 return
             pass
-        player.update(dt)
+        updatable.update(dt)
         screen.fill("black")
-        player.draw(screen)
+        for obj in drawable:
+            obj.draw(screen)
         pygame.display.flip()
         dt = clock.tick(60) / 1000
         # print(dt) #just to check that things are working
