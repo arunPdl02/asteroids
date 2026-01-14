@@ -8,7 +8,6 @@ class Shot(CircleShape):
         super().__init__(position.x, position.y, SHOT_RADIUS)
         self.position = position
         self.velocity = velocity
-        print("new shot created")
 
     def draw(self, screen):
         pygame.draw.circle(
